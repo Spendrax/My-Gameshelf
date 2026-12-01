@@ -20,7 +20,7 @@ CARD_EXTRAS.push((g) => {
 });
 
 const money = (n) =>
-  n.toLocaleString(undefined, { style: 'currency', currency: set.currency || guessCurrency() });
+  n.toLocaleString(appLocale(), { style: 'currency', currency: set.currency || guessCurrency() });
 // The currency of the phone's country (CA → CAD, FR → EUR…), US dollars if unknown
 function guessCurrency() {
   const c = (navigator.language.split('-')[1] || '').toUpperCase();
@@ -58,7 +58,7 @@ STATS_EXTRAS.push(() => {
     { n: 0, now: 0, full: 0, cur: '' },
   );
   const cash = (n) =>
-    n.toLocaleString(undefined, { style: 'currency', currency: w.cur || 'USD', maximumFractionDigits: 0 });
+    n.toLocaleString(appLocale(), { style: 'currency', currency: w.cur || 'USD', maximumFractionDigits: 0 });
   return `<div class="card"><h3>Collection</h3>
     <div class="facts">
       ${w.n ? `<div><b>${cash(w.now)}</b><span>Worth today (${w.n} games)</span></div><div><b>${cash(w.full)}</b><span>At full price</span></div>` : ''}

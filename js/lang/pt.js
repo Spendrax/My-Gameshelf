@@ -599,6 +599,27 @@ LANG.pt = {
     'Stop and add the time': 'Parar e somar o tempo',
     "Pick what you're playing: the time is added to its hours when you stop":
       'Escolha o que está jogando: o tempo é somado às horas quando você para',
+    'day in a row': 'dia seguido',
+    'days in a row': 'dias seguidos',
+    'Use my location': 'Usar minha localização',
+    'It’s been a month: save a backup, or connect Google Drive (Settings)':
+      'Já faz um mês: faça um backup ou conecte o Google Drive (Configurações)',
+    'Import a list (CSV)': 'Importar uma lista (CSV)',
+    'From Backloggd, HowLongToBeat, Playnite or a spreadsheet: any CSV with a title column':
+      'Do Backloggd, HowLongToBeat, Playnite ou uma planilha: qualquer CSV com uma coluna de títulos',
+    'No title column found in that file': 'Nenhuma coluna de títulos nesse arquivo',
+    'Compare with a friend': 'Comparar com um amigo',
+    'Paste the link a friend shared from their room': 'Cole o link que um amigo compartilhou do quarto dele',
+    Compare: 'Comparar',
+    'That isn’t a shared room link': 'Esse não é um link de quarto compartilhado',
+    'That room isn’t shared anymore': 'Esse quarto não está mais compartilhado',
+    'Your friend': 'Seu amigo',
+    You: 'Você',
+    Hours: 'Horas',
+    'Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)':
+      'Importe uma lista do Backloggd, HowLongToBeat ou de uma planilha e compare sua estante com a de um amigo (Configurações, parede de Estatísticas)',
+    'Monthly backup reminder, and dates in the app’s language':
+      'Lembrete mensal de backup, e datas no idioma do app',
   },
   tpl: {
     '{1} behind pace': '{1} de atraso',
@@ -678,5 +699,10 @@ LANG.pt = {
     'Looking up prices for {1} games': 'Buscando preços de {1} jogos',
     'Found prices for {1} of {2} games': 'Preços encontrados para {1} de {2} jogos',
     'Show {1} more': 'Mostrar mais {1}',
+    'Challenge {1}': 'Desafio {1}',
+    'You & {1}': 'Você e {1}',
+    '{1} games in common': '{1} jogos em comum',
+    '{1} loved these': '{1} adorou estes',
+    '{1} games added from the list': '{1} jogos adicionados da lista',
   },
 };

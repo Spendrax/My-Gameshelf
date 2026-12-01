@@ -1,0 +1,93 @@
+/* Little tags on cases and extra lines on the game card: countdowns, sales, merging, trophies. */
+
+/* little tags on a case: "12 d" until release, "-50%" on sale */
+.case .badge {
+  position: absolute;
+  z-index: 4;
+  top: 18%;
+  right: -3px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font:
+    700 10px/1.4 system-ui,
+    sans-serif;
+  color: #fff;
+  box-shadow: 0 1px 4px #0008;
+}
+.case .badge.soon {
+  background: #4b6bff;
+}
+.case .badge.sale {
+  background: #e0245e;
+  top: auto;
+  bottom: 18%;
+}
+
+/* game card lines */
+.g-facts {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.g-facts a {
+  color: var(--led);
+}
+.tags.mine span {
+  border-color: var(--led);
+}
+.twin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+#gBody > .btn.wide {
+  margin-top: 12px;
+}
+
+/* merge picker */
+#dlgMerge .list {
+  max-height: 55vh;
+  overflow: auto;
+  margin-top: 10px;
+}
+#dlgMerge .lrow {
+  cursor: pointer;
+}
+#dlgMerge .lrow small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.case .badge.again {
+  background: #2e9e6a;
+  top: auto;
+  bottom: 18%;
+  left: -3px;
+  right: auto;
+}
+#rack .more {
+  margin: 6px 12px 14px;
+  width: calc(100% - 24px);
+}
+
+/* picks and trophies */
+.picks h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.g-facts.g-tro .prog {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: #ffffff1a;
+  overflow: hidden;
+}
+.g-facts.g-tro .prog i {
+  display: block;
+  height: 100%;
+  background: var(--led);
+}

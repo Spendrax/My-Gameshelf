@@ -3,7 +3,7 @@
 //   • the game list and settings, and saving them on the phone (localStorage)
 //   • a tiny event system: emit('change') after any edit, other files listen with on('change', …)
 //   • small helpers ($, esc, today, …) and caseHTML(), which draws one game case
-const VERSION = '4.9';
+const VERSION = '5.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -150,6 +150,29 @@ const store = (k, v) => {
 let games = load('gr.games', []);
 const set = Object.assign({ pet: 'Byte', led: LEDS[0], key: '', goal: 12 }, load('gr.set', {}));
 
+// SAVED DATA VERSION — when the way games are saved changes, add a step to MIGRATIONS (it gets the list of
+// games) and raise DATA_VERSION: old data is converted once, when the app opens. Backups and Drive copies
+// carry their version (dataVersion) and are converted the same way when they're loaded.
+const DATA_VERSION = 1;
+const MIGRATIONS = [
+  // 0 → 1: every game has lists of genres and tags (games from older versions may have neither)
+  (list) =>
+    list.forEach((g) => {
+      if (!Array.isArray(g.genres)) g.genres = [];
+      if (!Array.isArray(g.tags)) g.tags = [];
+    }),
+];
+const migrate = (list, from = 0) => {
+  for (let v = from; v < DATA_VERSION; v++) MIGRATIONS[v](list);
+  return list;
+};
+if (!VIEW && (set.dataVersion || 0) < DATA_VERSION) {
+  migrate(games, set.dataVersion || 0);
+  set.dataVersion = DATA_VERSION;
+  store('gr.games', games);
+  store('gr.set', set);
+}
+
 const listeners = {};
 const on = (e, f) => (listeners[e] ??= []).push(f);
 const emit = (e, d) => (listeners[e] || []).forEach((f) => f(d));
@@ -204,6 +227,11 @@ function platInfo(p = '') {
 //   STATS_EXTRAS() / GOALS_EXTRAS(): cards on the Stats and Goals walls
 // Finished, or finished before and playing it again (31-replay.js)
 const beaten = (g) => g.status === 'finished' || !!g.beatenOn?.length;
+// The app's language for dates and money ("fr", "de"…), or the phone's when the app is in English
+const appLocale = () => {
+  const l = document.documentElement.lang;
+  return l === 'ht' ? 'fr-HT' : (l !== 'en' && l) || undefined; // browsers don't know Haitian Creole dates
+};
 const CASE_BADGES = [];
 const CARD_EXTRAS = [];
 const STATS_EXTRAS = [];

@@ -17,7 +17,10 @@
 <link rel="stylesheet" href="css/buddy.css">
 <link rel="stylesheet" href="css/walls.css">
 <link rel="stylesheet" href="css/sheets.css">
-<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/cases-and-cards.css">
+<link rel="stylesheet" href="css/play.css">
+<link rel="stylesheet" href="css/sharing.css">
+<link rel="stylesheet" href="css/touch.css">
 </head>
 <body>
 <header class="top">
@@ -253,6 +256,8 @@
     <button class="btn" id="sExport">Save backup</button>
     <label class="btn">Load backup<input type="file" id="sImport" accept=".json,application/json" hidden></label>
   </div>
+  <label class="btn wide">📋 Import a list (CSV)<input type="file" id="sCsv" accept=".csv,text/csv,text/plain" hidden></label>
+  <p class="dim small">From Backloggd, HowLongToBeat, Playnite or a spreadsheet: any CSV with a title column.</p>
   <button class="btn ghost wide" id="sNews">What’s new</button>
   <button class="btn ghost wide" id="sInstall" hidden>Install the app</button>
   <p class="dim small">My Gameshelf v<span id="ver"></span> · Game info from <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a> · <a href="privacy.html">Privacy</a></p>
@@ -295,5 +300,7 @@
 <script src="js/33-picks.js"></script>
 <script src="js/34-trophies.js"></script>
 <script src="js/35-share-room.js"></script>
+<script src="js/36-import-list.js"></script>
+<script src="js/37-compare.js"></script>
 </body>
 </html>

@@ -43,4 +43,5 @@ with sync_playwright() as p:
     # treats
     pg.evaluate("treatGame()"); pg.wait_for_timeout(1500); n=pg.evaluate("document.querySelectorAll('.treats span').length"); print('treats falling:', n)
     print('stats extra:', 'Collection' in pg.content(), 'errors:', errs)
+    assert not errs and 'Collection' in pg.content(), 'features broken'
     b.close()

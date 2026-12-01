@@ -206,8 +206,8 @@ GOALS_EXTRAS.push(() => {
   const top = Math.max(60, ...week);
   const played = set.treatDay === today();
   return `<div class="card"><h3>🔥 Play streak</h3>
-    <p class="streak"><b>${s}</b> ${s === 1 ? 'day' : 'days'} in a row<span class="dim"> · Best: ${bestStreak()}</span></p>
-    <div class="week">${week.reduce((h, m, i) => h + `<div><i style="height:${Math.max(3, (m / top) * 46)}px"></i>${new Date(dayKey(6 - i) + 'T12:00').toLocaleDateString(undefined, { weekday: 'narrow' })}</div>`, '')}</div>
+    <p class="streak"><b>${s}</b> <span>${s === 1 ? 'day in a row' : 'days in a row'}</span><span class="dim"> · Best: ${bestStreak()}</span></p>
+    <div class="week">${week.reduce((h, m, i) => h + `<div><i style="height:${Math.max(3, (m / top) * 46)}px"></i>${new Date(dayKey(6 - i) + 'T12:00').toLocaleDateString(appLocale(), { weekday: 'narrow' })}</div>`, '')}</div>
     <p class="dim small">Play a little every day: the timer, +1 h and syncs all count.</p>
     <h3 style="margin-top:12px">🍪 Daily treats</h3>
     ${played ? `<p class="dim">${esc(set.pet)} is full. Come back tomorrow!</p>` : `<button class="btn primary wide" id="treats">Catch treats for ${esc(set.pet)}</button>`}

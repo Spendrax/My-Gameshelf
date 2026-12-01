@@ -67,7 +67,7 @@ function yearRecap(y) {
       [
         '📅',
         'Best month',
-        bestM ? new Date(y, +bestM - 1, 1).toLocaleDateString(undefined, { month: 'long' }) : '',
+        bestM ? new Date(y, +bestM - 1, 1).toLocaleDateString(appLocale(), { month: 'long' }) : '',
       ],
     ].filter((r) => r[2] !== '' && r[2] !== 0),
     best: fin

@@ -21,4 +21,5 @@ with sync_playwright() as p:
      pg.click('.dots [data-k="-1"]'); pg.wait_for_timeout(500); pg.click('#spin'); pg.wait_for_timeout(1500)
      pg.click('#btnSettings'); print('ver',pg.evaluate("$('#ver').textContent")); pg.click('#dlgSet [data-close]')
      print(stats, pg.evaluate('view'), pg.evaluate('games.length'), errs)
+     assert not errs, 'page errors'
     b.close()

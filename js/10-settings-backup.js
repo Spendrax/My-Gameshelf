@@ -15,6 +15,7 @@ async function backupData() {
   return {
     app: 'my-gameshelf',
     version: VERSION,
+    dataVersion: DATA_VERSION,
     saved: new Date().toISOString(),
     settings: {
       ...set,
@@ -40,6 +41,8 @@ $('#sExport').onclick = async () => {
   });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  set.lastBackup = Date.now();
+  saveSet();
   toast('Backup saved');
 };
 $('#sImport').onchange = async (e) => {
@@ -50,6 +53,7 @@ $('#sImport').onchange = async (e) => {
     const data = JSON.parse(await f.text());
     const list = Array.isArray(data) ? data : data.games;
     if (!Array.isArray(list)) throw 0;
+    migrate(list, data.dataVersion || 0); // a backup from an older version
     const map = new Map(games.map((g) => [g.id, g]));
     const n = list.reduce((n, g) => {
       if (!g || !g.title) return n;

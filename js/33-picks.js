@@ -37,7 +37,7 @@ GOALS_EXTRAS.push(() => {
       '⏳ Waiting the longest',
       picks.old.sort((a, b) => (a.added || 0) - (b.added || 0)).slice(0, 2),
       (g) =>
-        new Date(g.added || Date.now()).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }),
+        new Date(g.added || Date.now()).toLocaleDateString(appLocale(), { month: 'short', year: 'numeric' }),
     );
   return html ? `<div class="card picks"><h3>🎯 What should I play?</h3>${html}</div>` : '';
 });

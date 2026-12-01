@@ -9,6 +9,9 @@ python3 tests/features.py        # timer, merge, sync, time to beat, sales, year
 python3 tests/touch_drag.py      # dragging a game with a finger
 python3 tests/hostile_share.py   # a shared room full of attack attempts runs none of them
 python3 tests/visit_keeps_photos.py  # visiting a room never deletes your own cover photos
+python3 tests/import_list.py     # importing CSV lists from other apps
+python3 tests/compare.py         # comparing with a friend's shelf
+python3 tests/translations.py    # no English left on any screen in the other 6 languages
 node tests/files_exist.mjs       # the offline copy has every file it needs
 node tests/helper_share.mjs      # helper: shared rooms (save, update, wrong key, stop)
 node tests/helper_prices.mjs     # helper: library worth (Steam price first, console names)

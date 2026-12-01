@@ -113,6 +113,7 @@ async function driveUpload(data) {
 
 // Both sides' games: the newest version of each wins; games deleted on either side stay deleted
 function mergeFrom(remote) {
+  migrate(remote.games || [], remote.dataVersion || 0); // a copy saved by an older version of the app
   const wasEmpty = !games.length;
   const gone = new Map((set.gone || []).concat(remote.settings?.gone || []).map((x) => [x.id, x.at]));
   const all = new Map();
@@ -164,7 +165,7 @@ async function driveSync(loud) {
       }
     }
     await driveUpload({ ...(await backupData()), device: set.device });
-    set.drive.last = Date.now();
+    set.drive.last = set.lastBackup = Date.now();
     saveSet();
     if (loud) toast('Backed up to Google Drive');
   } catch {
@@ -206,3 +207,8 @@ on('change', () => {
   driveT = setTimeout(driveSync, 60e3);
 });
 if (driveOn()) setTimeout(() => driveSync(false), Date.now() - set.drive.last > 864e5 ? 5000 : 15000);
+
+// No Google Drive? Once a month, a reminder to save a backup (your games otherwise live only on this phone)
+set.firstOpen ||= Date.now();
+if (!driveOn() && games.length >= 10 && Date.now() - (set.lastBackup || set.firstOpen) > 30 * 864e5 && !VIEW)
+  setTimeout(() => toast('💾 It’s been a month: save a backup, or connect Google Drive (Settings)'), 9000);

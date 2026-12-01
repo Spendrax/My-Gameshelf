@@ -601,6 +601,28 @@ LANG.it = {
     'Stop and add the time': 'Ferma e aggiungi il tempo',
     "Pick what you're playing: the time is added to its hours when you stop":
       'Scegli a cosa giochi: il tempo si aggiunge alle ore quando fermi',
+    'day in a row': 'giorno di fila',
+    'days in a row': 'giorni di fila',
+    'Use my location': 'Usa la mia posizione',
+    'It’s been a month: save a backup, or connect Google Drive (Settings)':
+      'È passato un mese: fai un backup o collega Google Drive (Impostazioni)',
+    'Import a list (CSV)': 'Importa un elenco (CSV)',
+    'From Backloggd, HowLongToBeat, Playnite or a spreadsheet: any CSV with a title column':
+      'Da Backloggd, HowLongToBeat, Playnite o un foglio di calcolo: qualsiasi CSV con una colonna dei titoli',
+    'No title column found in that file': 'Nessuna colonna dei titoli in quel file',
+    'Compare with a friend': 'Confronta con un amico',
+    'Paste the link a friend shared from their room':
+      'Incolla il link che un amico ha condiviso dalla sua stanza',
+    Compare: 'Confronta',
+    'That isn’t a shared room link': 'Questo non è il link di una stanza condivisa',
+    'That room isn’t shared anymore': 'Quella stanza non è più condivisa',
+    'Your friend': 'Il tuo amico',
+    You: 'Tu',
+    Hours: 'Ore',
+    'Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)':
+      'Importa un elenco da Backloggd, HowLongToBeat o un foglio di calcolo e confronta il tuo scaffale con quello di un amico (Impostazioni, parete Statistiche)',
+    'Monthly backup reminder, and dates in the app’s language':
+      'Promemoria mensile per il backup e date nella lingua dell’app',
   },
   tpl: {
     '{1} behind pace': '{1} di ritardo',
@@ -679,5 +701,10 @@ LANG.it = {
     'Looking up prices for {1} games': 'Cerco i prezzi di {1} giochi',
     'Found prices for {1} of {2} games': 'Prezzi trovati per {1} giochi su {2}',
     'Show {1} more': 'Mostra altri {1}',
+    'Challenge {1}': 'Sfida {1}',
+    'You & {1}': 'Tu e {1}',
+    '{1} games in common': '{1} giochi in comune',
+    '{1} loved these': '{1} ha adorato questi',
+    '{1} games added from the list': '{1} giochi aggiunti dall’elenco',
   },
 };

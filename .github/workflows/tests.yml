@@ -1,0 +1,27 @@
+# Runs every test in tests/ on each push. A red ✗ next to a commit on GitHub means something broke.
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the test browser
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Helper and offline-files tests
+        run: |
+          node tests/files_exist.mjs
+          for t in tests/helper_*.mjs; do echo "== $t"; node "$t"; done
+      - name: App tests (in a browser)
+        run: |
+          python -m http.server 8765 &
+          sleep 2
+          for t in full_app features touch_drag hostile_share visit_keeps_photos import_list compare translations; do
+            echo "== $t"; python tests/$t.py
+          done

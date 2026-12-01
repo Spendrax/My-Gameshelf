@@ -51,7 +51,7 @@ CARD_EXTRAS.push((g) => {
   if (!d) return '';
   const price =
     d.price != null
-      ? (+d.price).toLocaleString(undefined, { style: 'currency', currency: d.currency || 'USD' })
+      ? (+d.price).toLocaleString(appLocale(), { style: 'currency', currency: d.currency || 'USD' })
       : '';
   return `<p class="g-facts">🏷 <b>-${d.cut}%</b> ${price} at ${esc(d.shop || '')}
     ${/^https:/.test(d.url || '') ? `· <a href="${esc(d.url)}" target="_blank" rel="noopener">See the deal</a>` : ''}</p>`;

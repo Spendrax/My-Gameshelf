@@ -85,6 +85,7 @@ function startLang(code) {
       t,
     ]);
   document.documentElement.lang = code;
+  renderWalls(); // dates and money again, in this language
   translate(document.body);
   new MutationObserver((list) => {
     for (const m of list)

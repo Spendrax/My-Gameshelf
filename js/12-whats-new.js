@@ -5,6 +5,13 @@
 
 const NEWS = [
   {
+    v: '5.0',
+    items: [
+      '\u{1F4CB} Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)',
+      '\u{1F4BE} Monthly backup reminder, and dates in the app’s language',
+    ],
+  },
+  {
     v: '4.9',
     items: ['\u{1F6E1} Safer shared rooms, smarter skipping of system apps and demos, bigger buttons'],
   },

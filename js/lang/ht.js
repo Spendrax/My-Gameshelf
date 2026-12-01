@@ -591,6 +591,27 @@ LANG.ht = {
     'Stop and add the time': 'Kanpe epi ajoute tan an',
     "Pick what you're playing: the time is added to its hours when you stop":
       'Chwazi jwèt w ap jwe a: tan an ajoute nan èdtan li lè w kanpe',
+    'day in a row': 'jou youn dèyè lòt',
+    'days in a row': 'jou youn dèyè lòt',
+    'Use my location': 'Sèvi ak pozisyon mwen',
+    'It’s been a month: save a backup, or connect Google Drive (Settings)':
+      'Sa fè yon mwa: fè yon sovgad, oswa konekte Google Drive (Paramèt)',
+    'Import a list (CSV)': 'Enpòte yon lis (CSV)',
+    'From Backloggd, HowLongToBeat, Playnite or a spreadsheet: any CSV with a title column':
+      'Soti nan Backloggd, HowLongToBeat, Playnite oswa yon tablo: nenpòt CSV ki gen yon kolòn tit',
+    'No title column found in that file': 'Pa gen kolòn tit nan fichye sa a',
+    'Compare with a friend': 'Konpare ak yon zanmi',
+    'Paste the link a friend shared from their room': 'Kole lyen yon zanmi pataje depi chanm li',
+    Compare: 'Konpare',
+    'That isn’t a shared room link': 'Sa a se pa yon lyen chanm pataje',
+    'That room isn’t shared anymore': 'Chanm sa a pa pataje ankò',
+    'Your friend': 'Zanmi ou',
+    You: 'Ou',
+    Hours: 'Èdtan',
+    'Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)':
+      'Enpòte yon lis soti nan Backloggd, HowLongToBeat oswa yon tablo, epi konpare etajè ou ak pa yon zanmi (Paramèt, mi Estatistik)',
+    'Monthly backup reminder, and dates in the app’s language':
+      'Rapèl sovgad chak mwa, ak dat nan lang aplikasyon an',
   },
   tpl: {
     '{1} behind pace': '{1} an reta',
@@ -667,5 +688,10 @@ LANG.ht = {
     'Looking up prices for {1} games': 'M ap chèche pri {1} jwèt',
     'Found prices for {1} of {2} games': 'Jwenn pri pou {1} sou {2} jwèt',
     'Show {1} more': 'Montre {1} anplis',
+    'Challenge {1}': 'Defi {1}',
+    'You & {1}': 'Ou ak {1}',
+    '{1} games in common': '{1} jwèt an komen',
+    '{1} loved these': '{1} te renmen sa yo',
+    '{1} games added from the list': '{1} jwèt ajoute soti nan lis la',
   },
 };

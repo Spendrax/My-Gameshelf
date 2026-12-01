@@ -1,0 +1,108 @@
+/* Playing: the timer card, picking a game for it, the streak card and the daily treats game. */
+
+/* streak card */
+.streak {
+  margin: 4px 0 10px;
+}
+.streak b {
+  font-size: 34px;
+  color: var(--led);
+}
+.week {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 64px;
+}
+.week div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.week i {
+  width: 100%;
+  max-width: 22px;
+  border-radius: 4px;
+  background: var(--led);
+}
+
+/* daily treats game */
+.treats {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0009;
+  overflow: hidden;
+  touch-action: none;
+}
+.treats p {
+  margin: calc(env(safe-area-inset-top) + 20px) 0 0;
+  text-align: center;
+  color: #fff;
+  font:
+    700 22px system-ui,
+    sans-serif;
+}
+.treats span {
+  position: absolute;
+  top: -60px;
+  font-size: 44px;
+  cursor: pointer;
+  user-select: none;
+  animation: treat-fall 2.4s linear forwards;
+}
+@keyframes treat-fall {
+  to {
+    transform: translateY(calc(100vh + 80px)) rotate(200deg);
+  }
+}
+
+/* picking a game for the timer */
+#dlgPlay .list {
+  max-height: 55vh;
+  overflow: auto;
+  margin-top: 10px;
+}
+#dlgPlay .lrow {
+  cursor: pointer;
+}
+#dlgPlay .lrow small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* the play timer card on the Goals wall */
+.timer.on {
+  border-color: var(--led);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--led) 45%, transparent);
+}
+.timer-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 12px;
+}
+.timer-now .case {
+  width: 54px;
+  flex: none;
+}
+.timer-now b {
+  display: block;
+}
+#timerClock {
+  font:
+    700 34px/1.2 ui-monospace,
+    monospace;
+  color: var(--led);
+}
+.viewing .timer {
+  display: none;
+}
+
+.calm .treats span {
+  animation-duration: 3.5s !important;
+}

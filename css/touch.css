@@ -1,0 +1,95 @@
+/* Fingers: dragging a game between sections, bigger tap targets, and the first-run tour. */
+
+/* dragging a game */
+#rack .case {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+#rack .case img {
+  -webkit-user-drag: none;
+}
+.drag-ghost {
+  position: fixed !important;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  margin: 0 !important;
+  pointer-events: none;
+  opacity: 0.9;
+  box-shadow: 0 12px 30px #000a;
+}
+.drop-bar {
+  position: fixed;
+  z-index: 99;
+  left: 8px;
+  right: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #15121df2;
+  box-shadow: 0 6px 20px #000a;
+}
+.drop-bar span {
+  padding: 8px 12px;
+  border: 2px solid var(--sc);
+  border-radius: 999px;
+  color: #fff;
+  font:
+    600 13px system-ui,
+    sans-serif;
+}
+.drop-here {
+  outline: 3px dashed var(--led);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.drop-bar .drop-here {
+  background: var(--sc);
+  outline: none;
+}
+
+/* first-run tour */
+.tour {
+  text-align: center;
+  padding: 10px 6px 4px;
+}
+.tour span {
+  font-size: 54px;
+}
+.tour h2 {
+  margin: 8px 0;
+}
+.tour p {
+  min-height: 4.5em;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+.tour-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 12px;
+}
+.tour-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff33;
+}
+.tour-dots i.on {
+  background: var(--led);
+}
+
+/* bigger tap targets (at least 36px) for fingers */
+.chips button,
+.grp-h {
+  min-height: 36px;
+}
+.bowl {
+  min-width: 40px;
+  min-height: 36px;
+}

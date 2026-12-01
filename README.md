@@ -18,6 +18,10 @@ Live at https://spendrax.github.io/My-Gameshelf/
 | `css/buddy.css` | The buddy: body, moods, speech bubble, hearts, confetti, hats |
 | `css/walls.css` | Turning the walls, the + button, wall dots, Update button, Stats and Goals walls |
 | `css/sheets.css` | Pop-up sheets: add, edit form, game card, Customize, Settings; buttons; toast |
+| `css/cases-and-cards.css` | Tags on cases (release countdown, sale, playing again) and extra lines on the game card |
+| `css/play.css` | Play timer card, streak, daily treats game |
+| `css/sharing.css` | Year in review, visiting someone's shared room |
+| `css/touch.css` | Dragging games, bigger tap targets, first-run tour |
 | `js/01-core.js` | Saving games and settings, events, helpers, drawing a game case |
 | `js/02-search.js` | The + sheet: searching RAWG (built-in key `RAWG_KEY`) or adding by hand |
 | `js/03-edit-form.js` | The add/edit form and shrinking a chosen picture |
@@ -55,6 +59,8 @@ Live at https://spendrax.github.io/My-Gameshelf/
 | `js/33-picks.js` | “What should I play?” ideas |
 | `js/34-trophies.js` | Trophies and achievements per game |
 | `js/35-share-room.js` | Sharing a link to your room (visitors open `shelf.html`) |
+| `js/36-import-list.js` | Importing a CSV list (Backloggd, HowLongToBeat, Playnite, spreadsheets) |
+| `js/37-compare.js` | Comparing your shelf with a friend's shared room |
 | `wrangler.toml` | Lets Cloudflare deploy the helper from this repo, with its KV storage |
 | `sw.js` | Offline copy (bump `V` on every release) |
 | `privacy.html` | Privacy policy |

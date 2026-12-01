@@ -120,7 +120,7 @@ function renderGoals() {
           : 'Right on pace';
 
   $('#goalsBody').innerHTML = `<h2>GOALS</h2><div class="board">${extras(GOALS_FIRST)}
-    <div class="card"><h3>${year} challenge</h3>
+    <div class="card"><h3>Challenge ${year}</h3>
       <div class="ring">
         <svg width="124" height="124" viewBox="0 0 124 124" aria-hidden="true">
           <circle cx="62" cy="62" r="52" fill="none" stroke="#ffffff14" stroke-width="12"/>

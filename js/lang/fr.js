@@ -598,6 +598,27 @@ LANG.fr = {
     'Stop and add the time': 'Arrêter et ajouter le temps',
     "Pick what you're playing: the time is added to its hours when you stop":
       'Choisis ton jeu : le temps s’ajoute à ses heures quand tu arrêtes',
+    'day in a row': 'jour d’affilée',
+    'days in a row': 'jours d’affilée',
+    'Use my location': 'Utiliser ma position',
+    'It’s been a month: save a backup, or connect Google Drive (Settings)':
+      'Ça fait un mois : fais une sauvegarde, ou connecte Google Drive (Réglages)',
+    'Import a list (CSV)': 'Importer une liste (CSV)',
+    'From Backloggd, HowLongToBeat, Playnite or a spreadsheet: any CSV with a title column':
+      'De Backloggd, HowLongToBeat, Playnite ou un tableur : tout CSV avec une colonne de titres',
+    'No title column found in that file': 'Aucune colonne de titres dans ce fichier',
+    'Compare with a friend': 'Comparer avec un ami',
+    'Paste the link a friend shared from their room': 'Colle le lien qu’un ami a partagé depuis sa chambre',
+    Compare: 'Comparer',
+    'That isn’t a shared room link': 'Ce n’est pas un lien de chambre partagée',
+    'That room isn’t shared anymore': 'Cette chambre n’est plus partagée',
+    'Your friend': 'Ton ami',
+    You: 'Toi',
+    Hours: 'Heures',
+    'Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)':
+      'Importe une liste de Backloggd, HowLongToBeat ou d’un tableur, et compare ton étagère avec celle d’un ami (Réglages, mur Stats)',
+    'Monthly backup reminder, and dates in the app’s language':
+      'Rappel de sauvegarde mensuel, et dates dans la langue de l’appli',
   },
   tpl: {
     '{1} behind pace': '{1} de retard',
@@ -675,5 +696,10 @@ LANG.fr = {
     'Looking up prices for {1} games': 'Recherche des prix de {1} jeux',
     'Found prices for {1} of {2} games': 'Prix trouvés pour {1} jeux sur {2}',
     'Show {1} more': 'Afficher {1} de plus',
+    'Challenge {1}': 'Défi {1}',
+    'You & {1}': 'Toi et {1}',
+    '{1} games in common': '{1} jeux en commun',
+    '{1} loved these': '{1} a adoré ceux-ci',
+    '{1} games added from the list': '{1} jeux ajoutés depuis la liste',
   },
 };
