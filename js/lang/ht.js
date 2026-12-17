@@ -612,6 +612,11 @@ LANG.ht = {
       'Enpòte yon lis soti nan Backloggd, HowLongToBeat oswa yon tablo, epi konpare etajè ou ak pa yon zanmi (Paramèt, mi Estatistik)',
     'Monthly backup reminder, and dates in the app’s language':
       'Rapèl sovgad chak mwa, ak dat nan lang aplikasyon an',
+    'Your consoles': 'Konsòl ou yo',
+    Consoles: 'Konsòl',
+    'Your consoles sit on the desk: found from your games, or pick them in Customize':
+      'Konsòl ou yo sou biwo a: dapre jwèt ou yo, oswa chwazi yo nan Pèsonalize',
+    Retro: 'Retwo',
   },
   tpl: {
     '{1} behind pace': '{1} an reta',

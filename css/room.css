@@ -349,34 +349,130 @@
   }
 }
 
-.console {
+/* Your consoles on the desk (38-consoles.js): simple generic shapes, each with its light (--c) */
+.consoles {
   position: absolute;
-  right: 5%;
+  right: 3%;
   bottom: 88px;
-  width: 30px;
-  height: 58px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #16141f, #2a2737);
-  box-shadow: 0 4px 8px #0008;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  z-index: 1;
 }
-
-.console i {
+.cs {
+  position: relative;
+  display: block;
+  background: linear-gradient(90deg, #16141f, #2b2838);
+  box-shadow:
+    0 4px 8px #0008,
+    inset 0 1px 0 #ffffff14;
+}
+.cs i {
   position: absolute;
-  left: 50%;
-  bottom: 8px;
   width: 4px;
   height: 4px;
-  margin-left: -2px;
   border-radius: 50%;
-  background: var(--led);
-  box-shadow: 0 0 6px var(--led);
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
   animation: pulse 3s infinite;
 }
-
-@keyframes pulse {
-  50% {
-    opacity: 0.3;
-  }
+.cs.tower {
+  width: 20px;
+  height: 54px;
+  border-radius: 5px;
+}
+.cs.tower i {
+  left: 8px;
+  bottom: 8px;
+}
+.cs.pc {
+  width: 26px;
+  height: 50px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1a1824, #2e2a3d);
+}
+.cs.pc::before {
+  content: '';
+  position: absolute;
+  inset: 6px 5px 22px;
+  border-radius: 2px;
+  background: linear-gradient(var(--c), transparent);
+  opacity: 0.35;
+}
+.cs.pc i {
+  left: 11px;
+  bottom: 7px;
+}
+.cs.box {
+  width: 34px;
+  height: 36px;
+  border-radius: 4px;
+}
+.cs.box i {
+  left: 6px;
+  top: 6px;
+}
+.cs.slab {
+  width: 42px;
+  height: 12px;
+  border-radius: 3px;
+}
+.cs.slab i {
+  right: 6px;
+  top: 4px;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+}
+.cs.slim {
+  width: 10px;
+  height: 40px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d8d6e4, #f4f3fa);
+}
+.cs.slim i {
+  left: 3px;
+  bottom: 6px;
+}
+.cs.retro {
+  width: 40px;
+  height: 14px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(#6e6a80 0 5px, #3a3648 5px);
+}
+.cs.retro i {
+  left: 6px;
+  bottom: 3px;
+}
+/* a handheld resting in its stand */
+.cs.hand {
+  width: 50px;
+  height: 26px;
+  border-radius: 7px;
+  background: #1c1a26;
+}
+.cs.hand::before {
+  content: '';
+  position: absolute;
+  inset: 4px 9px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #2e3a5c, #121522);
+}
+.cs.hand i {
+  right: 3px;
+  top: 4px;
+}
+.cs.clam {
+  width: 26px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(#3a3648, #24212f);
+}
+.cs.clam i {
+  right: 4px;
+  top: 3px;
+  width: 3px;
+  height: 3px;
 }
 
 .pad {
@@ -499,7 +595,7 @@
 .no-mug .mug,
 .no-plant .plant,
 .no-pad .pad,
-.no-console .console {
+.no-console .consoles {
   display: none;
 }
 

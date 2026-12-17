@@ -64,7 +64,7 @@ with sync_playwright() as p:
 SAME = re.compile(r'^(#[0-9a-f]{6}|https?://.*|[\w.-]+\.(com|io)\b.*|npf.*|English|Français|Español|Kreyòl ayisyen|Português|Deutsch|Italiano|'
                   r'Animal|Collection|Console|Format|Genres|Notes|Metal|Stats|STATS|AY|Action, RPG|Steam, Walmart, eShop…|'
                   r'Total|Synthwave|Blob|Tags|Backup|Live|Status|Natural|Normal|Controller|Headset|Cap|Plant|Chat|Cat|Tag|☁️ Digital|'
-                  r'Challenge \d+|Playstation|Open-Meteo\.com|Backlog|Name|No-Lifer|🌍 Live|Privacy|🔒 🎧 Headset)$')
+                  r'Challenge \d+|Playstation|Open-Meteo\.com|Backlog|Name|No-Lifer|🌍 Live|Privacy|🔒 🎧 Headset|PS4|PS5|Consoles|Retro)$')
 english = {t for t in found.pop('en') if not SAME.match(t)}
 total = 0
 for lang, seen in found.items():

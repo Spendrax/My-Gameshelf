@@ -1,5 +1,5 @@
 // Offline copy. Bump V on every release.
-const V = 'gs-v83';
+const V = 'gs-v84';
 const IMG = 'gs-img';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
@@ -49,6 +49,7 @@ const SHELL = [
   'js/35-share-room.js',
   'js/36-import-list.js',
   'js/37-compare.js',
+  'js/38-consoles.js',
   'shelf.html',
   'js/lang/fr.js',
   'js/lang/es.js',

@@ -61,6 +61,7 @@ Live at https://spendrax.github.io/My-Gameshelf/
 | `js/35-share-room.js` | Sharing a link to your room (visitors open `shelf.html`) |
 | `js/36-import-list.js` | Importing a CSV list (Backloggd, HowLongToBeat, Playnite, spreadsheets) |
 | `js/37-compare.js` | Comparing your shelf with a friend's shared room |
+| `js/38-consoles.js` | Your consoles on the desk (from your games' platforms, or picked in Customize) |
 | `wrangler.toml` | Lets Cloudflare deploy the helper from this repo, with its KV storage |
 | `sw.js` | Offline copy (bump `V` on every release) |
 | `privacy.html` | Privacy policy |

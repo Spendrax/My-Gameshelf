@@ -620,6 +620,10 @@ LANG.de = {
       'Importiere eine Liste aus Backloggd, HowLongToBeat oder einer Tabelle und vergleiche dein Regal mit dem eines Freundes (Einstellungen, Statistik-Wand)',
     'Monthly backup reminder, and dates in the app’s language':
       'Monatliche Backup-Erinnerung und Daten in der Sprache der App',
+    'Your consoles': 'Deine Konsolen',
+    Consoles: 'Konsolen',
+    'Your consoles sit on the desk: found from your games, or pick them in Customize':
+      'Deine Konsolen stehen auf dem Schreibtisch: anhand deiner Spiele erkannt, oder wähle sie unter Anpassen',
   },
   tpl: {
     '{1} behind pace': '{1} hinter dem Plan',

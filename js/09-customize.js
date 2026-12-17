@@ -101,7 +101,7 @@ const OPTS = {
     ['mug', 'Mug'],
     ['plant', 'Plant'],
     ['pad', 'Controller'],
-    ['console', 'Console'],
+    ['console', 'Consoles'],
   ],
 };
 
@@ -174,6 +174,7 @@ function drawLook() {
     <label>Neon sign<input id="cSign" maxlength="8" value="${esc(l.sign)}"></label>
     ${swatches('signColor', l.signColor)}
     <label>On the desk</label><div class="seg opt" data-k="desk">${OPTS.desk.reduce((h, [v, n]) => h + `<button data-v="${v}" class="${l.hide.includes(v) ? '' : 'on'}">${n}</button>`, '')}</div>
+    ${set.look.hide.includes('console') ? '' : consoleChoices()}
     <h3>Your buddy</h3>
     <label>Animal</label>${chips('kind', OPTS.kind, l.kind)}
     <label>Name<input id="cPet" maxlength="16" value="${esc(set.pet)}"></label>
@@ -199,6 +200,7 @@ function drawLook() {
 }
 
 function pickLook(k, v) {
+  if (k === 'consoles') return pickConsole(v); // 38-consoles.js
   if (k === 'led') set.led = v;
   else if (k === 'desk')
     set.look.hide = set.look.hide.includes(v)

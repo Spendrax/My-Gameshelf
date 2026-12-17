@@ -620,6 +620,11 @@ LANG.pt = {
       'Importe uma lista do Backloggd, HowLongToBeat ou de uma planilha e compare sua estante com a de um amigo (Configurações, parede de Estatísticas)',
     'Monthly backup reminder, and dates in the app’s language':
       'Lembrete mensal de backup, e datas no idioma do app',
+    'Your consoles': 'Seus consoles',
+    Consoles: 'Consoles',
+    'Your consoles sit on the desk: found from your games, or pick them in Customize':
+      'Seus consoles ficam na mesa: descobertos pelos seus jogos, ou escolha em Personalizar',
+    Retro: 'Retrô',
   },
   tpl: {
     '{1} behind pace': '{1} de atraso',
