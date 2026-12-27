@@ -5,10 +5,6 @@
 
 const NEWS = [
   {
-    v: '5.1',
-    items: ['\u{1F3AE} Your consoles sit on the desk: found from your games, or pick them in Customize'],
-  },
-  {
     v: '5.0',
     items: [
       '\u{1F4CB} Import a list from Backloggd, HowLongToBeat or a spreadsheet, and compare your shelf with a friend’s (Settings, Stats wall)',
