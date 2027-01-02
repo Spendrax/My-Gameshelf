@@ -55,13 +55,17 @@ $('#sImport').onchange = async (e) => {
     if (!Array.isArray(list)) throw 0;
     migrate(list, data.dataVersion || 0); // a backup from an older version
     const map = new Map(games.map((g) => [g.id, g]));
+    const gone = new Set((set.gone || []).map((x) => x.id));
     const n = list.reduce((n, g) => {
       if (!g || !g.title) return n;
       const id = g.id || uid();
-      map.set(id, { status: 'backlog', rating: 0, genres: [], ...g, id });
+      // a game you had deleted: this beats the deletion on your other devices too (22-drive-backup.js)
+      map.set(id, { status: 'backlog', rating: 0, genres: [], ...g, id, ...(gone.has(id) && { restored: Date.now() }) });
       return n + 1;
     }, 0);
     games = [...map.values()];
+    set.gone = (set.gone || []).filter((x) => !map.has(x.id));
+    saveSet();
     save();
     toast(`${n} games loaded`);
   } catch {

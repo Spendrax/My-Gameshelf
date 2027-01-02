@@ -181,6 +181,17 @@ const save = () => {
   emit('change');
 };
 const saveSet = () => store('gr.set', set);
+// The same app open in another tab saved something: take it, so this tab never saves an older copy over it.
+// Games already here are updated in place, since an open form or timer may be holding one.
+window.addEventListener('storage', (e) => {
+  if (!e.newValue || VIEW) return;
+  if (e.key === 'gr.set') Object.assign(set, load('gr.set', {}));
+  if (e.key === 'gr.games') {
+    const here = new Map(games.map((x) => [x.id, x]));
+    games = load('gr.games', []).map((x) => Object.assign(here.get(x.id) || {}, x));
+    emit('change');
+  }
+});
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const esc = (s) =>

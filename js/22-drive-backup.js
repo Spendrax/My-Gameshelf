@@ -78,7 +78,7 @@ async function drive(path, init = {}) {
     ...init,
     headers: { Authorization: `Bearer ${await driveAccess()}`, ...init.headers },
   });
-  if (!r.ok) throw new Error('drive ' + r.status);
+  if (!r.ok) throw Object.assign(new Error('drive ' + r.status), { status: r.status });
   return r;
 }
 
@@ -86,7 +86,7 @@ async function drive(path, init = {}) {
 async function driveFind() {
   const q = encodeURIComponent(`name='${DRIVE_FILE}'`);
   const d = await (
-    await drive(`drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`)
+    await drive(`drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=modifiedTime desc&fields=files(id,modifiedTime)`)
   ).json();
   return d.files?.[0] || null;
 }
@@ -97,7 +97,9 @@ async function driveUpload(data) {
     try {
       await drive(`upload/drive/v3/files/${set.drive.file}?uploadType=media`, { method: 'PATCH', body });
       return;
-    } catch {} // the file was removed: make a new one
+    } catch (e) {
+      if (e.status !== 404) throw e; // 404: the file was removed, make a new one
+    }
   }
   const b = 'gs' + Date.now();
   const meta = JSON.stringify({ name: DRIVE_FILE, parents: ['appDataFolder'] });
@@ -118,12 +120,12 @@ function mergeFrom(remote) {
   const gone = new Map((set.gone || []).concat(remote.settings?.gone || []).map((x) => [x.id, x.at]));
   const all = new Map();
   for (const g of (remote.games || []).concat(games)) {
-    if (!g?.id || gone.has(g.id)) continue;
+    if (!g?.id || gone.get(g.id) >= (g.restored || 0)) continue; // restored: brought back from a backup file (10-settings-backup.js)
     const cur = all.get(g.id);
     if (!cur || (g.updated || g.added || 0) >= (cur.updated || cur.added || 0)) all.set(g.id, g);
   }
   games = [...all.values()].sort((a, b) => (b.added || 0) - (a.added || 0));
-  set.gone = [...gone].map(([id, at]) => ({ id, at })).slice(-500);
+  set.gone = [...gone].reduce((l, [id, at]) => (all.has(id) ? l : l.concat({ id, at })), []).slice(-500);
   // games deleted on either device stay out of syncs on both
   const skip = new Map((set.skip || []).concat(remote.settings?.skip || []).map((x) => [x.keys.join(), x]));
   set.skip = [...skip.values()];
